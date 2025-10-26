@@ -1,0 +1,85 @@
+﻿@model IEnumerable<Electro_Hogar.Models.Registro>
+
+
+<style>
+    .carrito-container {
+        max-width: 1100px;
+        margin: 60px auto;
+        padding: 20px;
+        background-color: #fff;
+        border-radius: 16px;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .titulo-carrito {
+        text-align: center;
+        font-size: 2rem;
+        font-weight: 600;
+        color: #9032bb;
+        margin-bottom: 25px;
+    }
+
+    .carrito-card {
+        background-color: #fdf9ff;
+        border-radius: 14px;
+        padding: 25px;
+        box-shadow: 0 2px 10px rgba(144, 50, 187, 0.08);
+        transition: all 0.3s ease;
+    }
+
+        .carrito-card:hover {
+            box-shadow: 0 4px 14px rgba(144, 50, 187, 0.15);
+        }
+
+    .acciones-carrito {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 30px;
+        gap: 20px;
+    }
+
+    .btn-accion {
+        flex: 1;
+        text-align: center;
+        font-size: 1.1rem;
+        font-weight: 500;
+        border-radius: 10px;
+        padding: 12px 0;
+        transition: all 0.3s ease;
+        text-decoration: none !important;
+    }
+
+    .btn-volver {
+        background-color: #e6ccef;
+        color: #9032bb !important;
+        border: 2px solid #af69cd;
+    }
+
+        .btn-volver:hover {
+            background-color: #d8b3e8;
+            transform: translateY(-2px);
+        }
+
+    .btn-pedido {
+        background: linear-gradient(90deg, #9032bb, #af69cd);
+        color: #fff !important;
+        border: none;
+    }
+
+        .btn-pedido:hover {
+            background: linear-gradient(90deg, #7a2ca3, #9c5abb);
+            transform: translateY(-2px);
+        }
+</style>
+<div class="carrito-container">
+    <h2 class="titulo-carrito">🛒 Tu Carrito de Compras</h2>
+
+    <div class="carrito-card">
+        @Html.Partial("_PartialCarrito")
+    </div>
+
+    <div class="acciones-carrito">
+        @Html.ActionLink("Seguir Comprando", "Index", null, new { @class = "btn-accion btn-volver" })
+        @Html.ActionLink("Registrar Pedido", "Pedido", null, new { @class = "btn-accion btn-pedido" })
+    </div>
+</div>

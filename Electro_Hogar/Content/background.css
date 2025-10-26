@@ -1,0 +1,19 @@
+﻿/* Fondo general de toda la web */
+body {
+    background-image: url('/img/fondominimal.jpg'); /* tu imagen de fondo */
+    background-color: #fdfdfd; /* tono blanco-perla */
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: cover;
+    font-family: 'Poppins', sans-serif;
+    color: #2c2c2c;
+    margin: 0;
+    min-height: 100vh;
+}
+
+/* Opcional: para mejorar contraste del contenido */
+.card, .container {
+    background-color: rgba(255, 255, 255, 0.95);
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}

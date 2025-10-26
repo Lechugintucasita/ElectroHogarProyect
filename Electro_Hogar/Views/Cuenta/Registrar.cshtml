@@ -1,0 +1,152 @@
+﻿@{
+    ViewBag.Title = "Registrar Cuenta";
+}
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ElectroHogar - Registro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+
+        body {
+            background-color: #0f0f0f;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .register-container {
+            background: linear-gradient(135deg, #7a4ff4, #a06af7);
+            width: 600px;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            align-self: center;
+            margin: auto;
+        }
+
+            .register-container h2 {
+                color: white;
+                margin-bottom: 10px;
+                font-size: 28px;
+            }
+
+            .register-container p {
+                color: #e5e5e5;
+                margin-bottom: 25px;
+            }
+
+        .input-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+            .input-group i {
+                position: absolute;
+                top: 50%;
+                left: 10px;
+                transform: translateY(-50%);
+                color: #888;
+            }
+
+            .input-group input {
+                width: 100%;
+                padding: 10px 10px 10px 35px;
+                border: none;
+                border-radius: 8px;
+                outline: none;
+            }
+
+        .register-btn {
+            background-color: white;
+            color: #7a4ff4;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 30px;
+            cursor: pointer;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+            .register-btn:hover {
+                background-color: #f1f1f1;
+            }
+
+        .login-text {
+            color: #fff;
+            font-size: 14px;
+            margin-top: 15px;
+        }
+
+            .login-text a {
+                color: #e0e0ff;
+                text-decoration: none;
+                font-weight: bold;
+            }
+
+                .login-text a:hover {
+                    text-decoration: underline;
+                }
+    </style>
+</head>
+
+<body>
+    <div class="register-container">
+        <h2><span style="color:white;">Electro</span><span style="color:#e0e0ff;">Hogar</span></h2>
+        <p>Crea tu cuenta y únete a nosotros</p>
+
+        @using (Html.BeginForm("Registrar", "Cuenta", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="input-group">
+                <i class="fa-solid fa-user"></i>
+                @Html.TextBox("codigoUsuario", null, new
+                {
+                    @class = "",
+                    placeholder = "Ingrese un usuario",
+                    required = "required"
+                })
+            </div>
+
+            <div class="input-group">
+                <i class="fa-solid fa-lock"></i>
+                @Html.Password("contraseña", null, new
+                {
+                    @class = "",
+                    placeholder = "Ingrese una contraseña",
+                    required = "required"
+                })
+            </div>
+
+            <button type="submit" class="register-btn">
+                <i class="fa-solid fa-user-plus"></i> Registrar
+            </button>
+        }
+
+        @if (ViewBag.ErrorMessage != null)
+        {
+            <div class="alert alert-danger mt-4 rounded-3 shadow-sm text-center fw-semibold" role="alert">
+                @ViewBag.ErrorMessage
+            </div>
+        }
+
+        <p class="login-text">
+            ¿Ya tienes cuenta?
+            <a href="@Url.Action("Login", "Cuenta")">Inicia sesión aquí</a>
+        </p>
+    </div>
+    <br />
+    <br />
+    <br />
+    <br />
+</body>
+</html>

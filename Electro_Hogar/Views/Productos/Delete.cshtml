@@ -1,0 +1,45 @@
+﻿@model Electro_Hogar.Models.Registro
+
+@{
+    ViewBag.Title = "Delete";
+}
+
+<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+
+<h2 class="mt-4">Eliminar Producto</h2>
+
+<h4 class="text-danger">¿Estás seguro de que deseas eliminar este producto?</h4>
+
+<div class="mt-4">
+    <h5>Detalle del Producto</h5>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>@Html.DisplayNameFor(model => model.Id_Producto)</dt>
+        <dd>@Html.DisplayFor(model => model.Id_Producto)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.Nombre)</dt>
+        <dd>@Html.DisplayFor(model => model.Nombre)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.Descripcion)</dt>
+        <dd>@Html.DisplayFor(model => model.Descripcion)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.Categoria)</dt>
+        <dd>@Html.DisplayFor(model => model.Categoria)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.Stock)</dt>
+        <dd>@Html.DisplayFor(model => model.Stock)</dd>
+
+        <dt>@Html.DisplayNameFor(model => model.Precio)</dt>
+        <dd>@Html.DisplayFor(model => model.Precio)</dd>
+    </dl>
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+
+        <div class="form-actions mt-3">
+            <input type="submit" value="Eliminar" class="btn btn-danger mr-2" />
+            @Html.ActionLink("Volver al Listado", "Index", null, new { @class = "btn btn-secondary" })
+        </div>
+    }
+</div>

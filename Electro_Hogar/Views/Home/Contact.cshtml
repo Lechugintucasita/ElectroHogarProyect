@@ -1,0 +1,167 @@
+﻿@{
+    ViewBag.Title = "Contact";
+}
+<style>
+        :root {
+            --color-light: #e6ccef;
+            --color-mid: #af69cd;
+            --color-strong: #9032bb;
+            --text-dark: #333;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;s
+            color: var(--text-dark);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(90deg, var(--color-mid), var(--color-strong));
+            color: #fff;
+            text-align: center;
+            padding: 10px 10px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+        }
+
+        section {
+            padding: 60px 20px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--color-strong);
+            font-size: 2em;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--color-mid);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            align-items: center;
+        }
+
+        .about-content img {
+            width: 100%;
+            border-radius: 12px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            text-align: center;
+        }
+
+        .mission-vision div {
+            background: var(--color-light);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+        }
+
+        .mission-vision h3 {
+            color: var(--color-strong);
+            margin-bottom: 10px;
+        }
+
+        .team {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            text-align: center;
+        }
+
+        .team img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+        }
+
+      
+
+       
+</style>
+
+<body>
+
+    <header>
+        <h1>Electro Hogar</h1>
+        
+    </header>
+
+    <section id="quienes-somos">
+        <h2 class="section-title">¿Quiénes Somos?</h2>
+        <div class="about-content">
+            <img src="https://images.unsplash.com/photo-1603791440384-56cd371ee9a7" alt="Tienda de productos tecnológicos">
+            <div>
+                <p><strong>Electro Hogar</strong> es una tienda peruana especializada en la venta de productos tecnológicos de última generación. Desde nuestros inicios, nos hemos comprometido con ofrecer productos de calidad, precios justos y un servicio excepcional.</p>
+                <p>Contamos con una amplia gama de productos: computadoras, celulares, accesorios, televisores, gadgets inteligentes y mucho más. Nuestro propósito es hacer que la tecnología sea accesible para todos los hogares del Perú.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="mision-vision">
+        <h2 class="section-title">Misión y Visión</h2>
+        <div class="mission-vision">
+            <div>
+                <img src="https://images.unsplash.com/photo-1593642532744-d377ab507dc8" alt="Misión" style="width:100%; height:180px; object-fit:cover; border-radius:10px;">
+                <h3>Misión</h3>
+                <p>Brindar a nuestros clientes productos tecnológicos de alta calidad que faciliten su vida diaria, garantizando una experiencia de compra segura, rápida y satisfactoria.</p>
+            </div>
+            <div>
+                <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d" alt="Visión" style="width:100%; height:180px; object-fit:cover; border-radius:10px;">
+                <h3>Visión</h3>
+                <p>Convertirnos en la tienda online de tecnología más confiable y reconocida del Perú, impulsando la innovación y el acceso digital en todos los hogares.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="equipo">
+        <h2 class="section-title">Nuestro Equipo</h2>
+        <div class="team">
+            <div>
+                <img src="https://images.unsplash.com/photo-1595152772835-219674b2a8a6" alt="Equipo Electro Hogar">
+                <h4>Atención al Cliente</h4>
+                <p>Siempre listos para ayudarte y resolver tus dudas con amabilidad.</p>
+            </div>
+            <div>
+                <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d" alt="Equipo Técnico">
+                <h4>Equipo Técnico</h4>
+                <p>Expertos en productos tecnológicos, garantizando asesoría profesional.</p>
+            </div>
+            <div>
+                <img src="~/img/55.jpg"  alt="Logística y envíos">
+                <h4>Logística y Envíos</h4>
+                <p>Nos encargamos de que tus pedidos lleguen a tiempo y en perfectas condiciones.</p>
+            </div>
+        </div>
+    </section>
+
+</body>

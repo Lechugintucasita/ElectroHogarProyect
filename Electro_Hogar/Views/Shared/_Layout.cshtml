@@ -1,0 +1,215 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>@ViewBag.Title - Electro Hogar</title>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" />
+
+    <style>
+        nav.navbar {
+            background-color: #000;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            transition: all 0.6s ease;
+        }
+        .dropdown-menu {
+            background: #1b1b1b;
+            border: none;
+        }
+
+        .dropdown-item {
+            color: #ddd;
+            transition: 0.3s;
+        }
+
+            .dropdown-item:hover {
+                background: #7a4ff4;
+                color: #fff;
+            }
+            nav.navbar a {
+                color: #ccc !important;
+                text-decoration: none;
+                transition: color 0.2s ease;
+                margin: 0 12px;
+            }
+
+                nav.navbar a:hover {
+                    color: #fff !important;
+                }
+
+        .navbar-brand {
+            font-size: 18px;
+            color: #fff !important;
+        }
+
+
+        .navbar.hidden {
+            transform: translateX(100%);
+            justify-content: flex-end;
+            padding-right: 60px;
+        }
+
+
+        .hamburger {
+            width: 40px;
+            height: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            margin-left: 15px;
+            position: fixed;
+            top: 15px;
+            right: 20px;
+            z-index: 1100;
+        }
+
+            .hamburger div {
+                width: 100%;
+                height: 5px;
+                background-color: #000000;
+                border-radius: 2px;
+                transition: all 0.3s ease;
+            }
+
+
+        .side-menu {
+            position: fixed;
+            top: 0;
+            right: -250px;
+            width: 250px;
+            height: 100%;
+            background-color: #000;
+            color: #fff;
+            transition: right 0.4s ease;
+            padding-top: 60px;
+            z-index: 1050;
+        }
+
+            .side-menu.show {
+                right: 0;
+            }
+
+            .side-menu a {
+                display: block;
+                color: #ccc;
+                text-decoration: none;
+                padding: 12px 20px;
+                transition: color 0.2s ease;
+            }
+
+                .side-menu a:hover {
+                    color: #fff;
+                }
+
+        body {
+            padding-top: 60px;
+            background-color: #111;
+            color: #fff;
+            font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+        }
+    </style>
+</head>
+<body>
+
+    <body>
+        <nav class="navbar navbar-dark" id="mainNav">
+            <div class="container d-flex justify-content-center align-items-center">
+                @Html.ActionLink("ElectroHogar", "Index", "Home", null, new { @class = "navbar-brand" })
+                @Html.ActionLink("Productos", "Index", "Productos", null, new { @class = "nav-link" })
+                @Html.ActionLink("Carrito", "Carrito", "Productos", null, new { @class = "nav-link" })
+                @Html.ActionLink("Nosotros", "Contact", "Home", null, new { @class = "nav-link" })
+                @Html.ActionLink("Ubícanos", "About", "Home", null, new { @class = "nav-link" })
+
+                @if (Session["usuario"] != null)
+                {
+                    <div class="dropdown ms-3">
+                        <a class="nav-link dropdown-toggle text-light fw-semibold" href="#" id="userMenu" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa-solid fa-user"></i> @Session["usuario"]
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-lg border-0 rounded-3" aria-labelledby="userMenu">
+                            <li>
+                                <a class="dropdown-item text-danger fw-semibold" href="@Url.Action("CerrarSesion", "Cuenta")">
+                                    <i class="fa-solid fa-right-from-bracket"></i> Cerrar Sesión
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                }
+                else
+                {
+                    @Html.ActionLink("Login", "Login", "Cuenta", null, new { @class = "nav-link" })
+                }
+            </div>
+        </nav>
+
+
+        <div class="hamburger" id="hamburger">
+            <div></div>
+            <div></div>
+            <div></div>
+        </div>
+
+        <div class="side-menu" id="sideMenu">
+            <a href="@Url.Action("Index", "Home")">Inicio</a>
+            <a href="@Url.Action("Index", "Productos")">Productos</a>
+            <a href="@Url.Action("Carrito", "Productos")">Carrito</a>
+            <a href="@Url.Action("Nosotros", "Home")">Nosotros</a>
+            <a href="@Url.Action("Ubicanos", "Home")">Ubícanos</a>
+            <a href="@Url.Action("Support", "Home")">Support</a>
+        </div>
+
+        <div class="container body-content">
+            <br><br>
+            @RenderBody()
+            <hr />
+            <footer class="text-center text-muted">
+                <p>&copy; @DateTime.Now.Year - Electro Hogar</p>
+            </footer>
+        </div>
+
+        <script>
+            const navbar = document.getElementById('mainNav');
+            const hamburger = document.getElementById('hamburger');
+            const sideMenu = document.getElementById('sideMenu');
+            let navHidden = false;
+
+
+            window.addEventListener('scroll', function () {
+                let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                if (scrollTop > 80 && !navHidden) {
+                    navbar.classList.add('hidden');
+                    navHidden = true;
+                } else if (scrollTop <= 10 && navHidden) {
+                    navbar.classList.remove('hidden');
+                    navHidden = false;
+                }
+            });
+
+
+            hamburger.addEventListener('click', () => {
+                if (navbar.classList.contains('hidden')) {
+                    navbar.classList.remove('hidden');
+                } else {
+                    navbar.classList.add('hidden');
+                }
+            });
+
+
+            hamburger.addEventListener('dblclick', () => {
+                sideMenu.classList.toggle('show');
+            });
+        </script>
+        @RenderSection("Scripts", required: false)
+    </body>
+</html>

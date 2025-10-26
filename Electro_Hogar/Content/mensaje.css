@@ -1,0 +1,140 @@
+﻿body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background-color: #f5f5f5;
+    margin: 0;
+    padding: 0;
+    color: #333;
+    line-height: 1.6;
+}
+
+
+.header {
+    text-align: center;
+    background-color: #004b87; 
+    padding: 20px 0;
+    color: white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    border-radius: 5px;
+}
+
+
+    .header h2 {
+        margin: 0;
+        font-size: 2em;
+    }
+
+.btn-container {
+    margin: 20px 0;
+    text-align: center;
+}
+
+.filter-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+}
+
+    .filter-container label {
+        margin-right: 10px;
+        font-weight: bold;
+    }
+
+    .filter-container input {
+        margin-right: 10px;
+        padding: 5px 10px;
+        border-radius: 5px;
+        border: 1px solid #ddd;
+        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+.portal {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.registro {
+    text-align: center;
+    background-color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+    .registro:hover {
+        transform: scale(1.05);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+
+.etiqueta {
+    font-weight: bold;
+    color: #333;
+    margin: 10px 0 5px;
+}
+
+.detalle {
+    font-style: italic;
+    color: #555;
+    margin: 5px 0;
+}
+
+.img-producto {
+    width: 250px; 
+    height: 250px;
+    object-fit: contain; 
+    border-radius: 10px;
+    background-color: #fff; 
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    margin-bottom: 20px;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+
+.btn {
+    padding: 10px 20px;
+    font-weight: bold;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    margin-top: 2px;
+}
+
+
+.btn-success {
+    background-color: #004b87; 
+    
+}
+
+    .btn-success:hover {
+        background-color: #003b6f;
+    }
+
+.btn-warning {
+    background-color: #0091ea; 
+}
+
+    .btn-warning:hover {
+        background-color: #0081c8; 
+    }
+
+.btn-dark {
+    background-color: #263238; 
+}
+
+    .btn-dark:hover {
+        background-color: #1d2930; 
+    }
+
+
+.deshabilitada {
+    pointer-events: none;
+    opacity: 0.6;
+    background-color: #e9ecef !important;
+}

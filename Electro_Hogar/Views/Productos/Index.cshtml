@@ -1,0 +1,23 @@
+﻿@model IEnumerable<Electro_Hogar.Models.Productos>
+
+@{
+    ViewData["Title"] = "Productos";
+}
+
+<link rel="stylesheet" href="~/Content/Style-Commerce.css?v=2" />
+<style>
+
+    .header {
+        background-color: #af69cd;
+    }
+</style>
+
+       
+<div class="header">
+    <h2>Electro Hogar</h2>
+</div>
+
+<div>
+    @Html.Partial("_PartialVenta")
+</div>
+

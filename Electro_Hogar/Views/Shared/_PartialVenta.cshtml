@@ -1,0 +1,132 @@
+﻿@model IEnumerable<Electro_Hogar.Models.Productos>
+<link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+<form method="get" asp-action="Index">
+    <div class="filter-container">
+        <div>
+            <label for="filtro">Filtro (Nombre o Categoría):</label>
+            <input type="text" id="filtro" name="filtro" value="@ViewBag.pagproductos" />
+        </div>
+
+        <button type="submit" class="btn  btn-dark-blue">Filtrar</button>
+        @if (ViewBag.HayFiltro)
+        {
+            <p>@Html.ActionLink("Volver", "Index", null, new { @class = "btn  btn-dark-blue" })</p>
+        }
+    </div>
+</form>
+
+
+<style>
+    .card-custom {
+        border: 1px solid #dee2e6;
+        border-radius: 15px;
+        transition: transform 0.2s ease, box-shadow 0.3s ease;
+        background-color: #fdfdfd;
+        box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.3);
+        padding:10px;
+        margin:5px;
+    }
+
+        .card-custom:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+
+    .btn-dark-blue {
+        background-color: #af69cd !important;
+        border-color: #af69cd !important;
+        color: white !important;
+    }
+
+        .btn-dark-blue:hover {
+            background-color: #9032bb !important;
+            border-color: #9032bb !important;
+        }
+
+
+    .card-img-top {
+        width: 100%;
+        height: 220px;
+        object-fit: contain; /* mantiene proporciones sin recortar */
+        background-color: #fff; /* opcional: fondo blanco o del color del card */
+        border-top-left-radius: 15px;
+        border-top-right-radius: 15px;
+        cursor: pointer;
+    }
+
+    .card-footer {
+        background-color: #e6ccef;
+        border-top: none;
+        
+    }
+
+    .detalle-producto {
+        color: #222;
+    }
+   
+</style>
+
+<div class="container mt-5">
+    <div class="row">
+        @foreach (var item in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card card-custom h-100">
+                    <!-- Imagen clickeable que abre en nueva pestaña -->
+                    <a href="@Url.Content($"~/img/{item.Id_Producto}.jpg")" target="_blank">
+                        <img src="@Url.Content($"~/img/{item.Id_Producto}.jpg")" class="card-img-top" alt="@item.Nombre" />
+                    </a>
+
+                    <div class="card-body">
+                        <h5 class="card-title text-primary">
+                            <i class="fas fa-box"></i> @item.Nombre
+                        </h5>
+                        <p class="card-text detalle-producto">
+                            <strong><i class="fas fa-tag"></i> Categoría:</strong> @item.Categoria <br />
+                            <strong><i class="fas fa-dollar-sign"></i> Precio:</strong> S/ @item.Precio <br />
+                            <strong><i class="fas fa-boxes"></i> Stock:</strong>
+                            @(item.Stock == 0 ? "Agotado" : item.Stock.ToString())
+                        </p>
+                    </div>
+
+                    <div class="card-footer text-center">
+                        @Html.ActionLink(
+                            item.Stock == 0 ? "Agotado" : "Seleccionar",
+                            "Select",
+                            new { id = item.Id_Producto },
+                            new
+                                 {
+                                @class = item.Stock == 0
+                                    ? "btn btn-secondary disabled"
+                                    : "btn  btn-dark-blue"
+                            })
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<div>
+    Se están mostrando @ViewBag.nroRegistros productos
+</div>
+@if (ViewBag.TotalPaginas > 1)
+{
+    <nav aria-label="Paginación de productos">
+        <ul class="pagination justify-content-center mt-3">
+            @for (int i = 1; i <= ViewBag.TotalPaginas; i++)
+            {
+                <li class="page-item @(i == ViewBag.PaginaActual ? "active" : "")">
+                    <a class="page-link" href="@Url.Action("Index", new { filtro = ViewBag.pagproductos, pagina = i })">@i</a>
+                </li>
+            }
+        </ul>
+    </nav>
+}
+
+
